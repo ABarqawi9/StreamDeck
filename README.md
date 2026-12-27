@@ -1,41 +1,46 @@
-# Virtual Stream Deck Application
+# Virtual Stream Deck
 
-The **Virtual Stream Deck** is a Python application built using PyQt5 that simulates a set of buttons, each representing a different application. When clicked, these buttons launch various applications on your computer.
+A lightweight desktop launcher for Windows, inspired by the physical Stream Deck. It opens your favorite apps with one click from a single window.
 
-## Table of Contents
+## Features
 
-- [Description](#description)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
+- **One-click launching** for Discord, Spotify, Microsoft Edge, Google Chrome and Steam
+- **Custom-styled interface** with a dark purple theme and hover and click effects
+- **Simple grid layout** that is easy to extend with more apps
 
-## Description
+## Built with
 
-The application provides a graphical user interface (GUI) with a layout of buttons, each associated with a specific application. When a button is clicked, the application corresponding to that button is launched. This can serve as a virtual control panel to quickly launch your preferred applications.
+- **Python**
+- **PyQt5** for the interface
+- **PyInstaller** for packaging the app as a Windows executable
 
-The following applications are currently supported by the buttons:
+## Run it locally
 
-1. Discord
-2. Spotify
-3. Microsoft Edge
-4. Google Chrome
-5. Steam
+You'll need Windows and Python 3.
 
+```bash
+git clone https://github.com/ABarqawi9/StreamDeck.git
+cd StreamDeck
+pip install PyQt5
+python app.py
+```
 
-## Installation
+Each button opens its app from the default Windows install location. If one of yours is installed somewhere else, update its path in `app.py`.
 
-1. Clone or download the repository to your local machine.
-2. Open a terminal or command prompt and navigate to the directory containing the downloaded files.
+## Add your own app
 
-## Usage
+In `app.py`:
 
-1. Open a terminal or command prompt and navigate to the directory containing the downloaded files.
-2. Run the following command to start the Virtual Stream Deck application:
-3. The application window will appear with buttons representing different applications.
-4. Click on a button to launch the associated application.
+1. Create a new `QPushButton` with the app's name.
+2. Write a function that launches the app using its file path.
+3. Connect the button to the function and add it to the grid layout.
 
-## Contributing
-Contributions to this project are welcome! If you find any issues or have suggestions for improvement, please feel free to open an issue or submit a pull request.
+## Possible improvements
 
+- Choose apps from a settings screen instead of editing code
+- Add app icons to the buttons
+- Support macOS and Linux
+
+## Author
+
+**Abdelrahman Barqawi** · [GitHub](https://github.com/ABarqawi9)
